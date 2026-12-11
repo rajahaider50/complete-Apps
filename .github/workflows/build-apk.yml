@@ -46,7 +46,9 @@ jobs:
 
       - name: Generate Professional Gradle wrapper
         working-directory: professional/android
-        run: gradle wrapper --gradle-version 9.3.1
+        run: |
+          printf "flutter.sdk=%s\n" "$FLUTTER_ROOT" > local.properties
+          gradle wrapper --gradle-version 9.3.1
 
       - name: Shared core pub get & gen-l10n
         working-directory: shared/homigo_core
@@ -112,7 +114,9 @@ jobs:
 
       - name: Generate Patient Gradle wrapper
         working-directory: patient/android
-        run: gradle wrapper --gradle-version 9.3.1
+        run: |
+          printf "flutter.sdk=%s\n" "$FLUTTER_ROOT" > local.properties
+          gradle wrapper --gradle-version 9.3.1
 
       - name: Shared core pub get & gen-l10n
         working-directory: shared/homigo_core
