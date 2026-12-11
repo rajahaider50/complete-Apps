@@ -53,13 +53,17 @@ jobs:
         working-directory: professional
         run: |
           flutter build apk --release --dart-define=HOMIGO_API_BASE_URL=${{ vars.HOMIGO_API_BASE_URL }}
+          mkdir -p ../APK/professional
           cp build/app/outputs/flutter-apk/app-release.apk HomigoCare-Professional.apk
+          cp build/app/outputs/flutter-apk/app-release.apk ../APK/professional/HomigoCare-Professional.apk
 
       - name: Upload Professional APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: HomigoCare-Professional-APK
-          path: professional/HomigoCare-Professional.apk
+          path: |
+            professional/HomigoCare-Professional.apk
+            APK/professional/HomigoCare-Professional.apk
 
   build-patient:
     name: Build Patient APK
@@ -103,10 +107,14 @@ jobs:
         working-directory: patient
         run: |
           flutter build apk --release --dart-define=HOMIGO_API_BASE_URL=${{ vars.HOMIGO_API_BASE_URL }}
+          mkdir -p ../APK/patient
           cp build/app/outputs/flutter-apk/app-release.apk HomigoCare-Patient.apk
+          cp build/app/outputs/flutter-apk/app-release.apk ../APK/patient/HomigoCare-Patient.apk
 
       - name: Upload Patient APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: HomigoCare-Patient-APK
-          path: patient/HomigoCare-Patient.apk
+          path: |
+            patient/HomigoCare-Patient.apk
+            APK/patient/HomigoCare-Patient.apk

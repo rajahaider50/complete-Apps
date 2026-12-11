@@ -1,0 +1,6 @@
+# Copy to key.properties (gitignored) to sign release APKs with your upload keystore.
+# When omitted, build.gradle.kts falls back to Android debug signing for prototype demos.
+storePassword=change-me
+keyPassword=change-me
+keyAlias=homigo-upload
+storeFile=../homigo-upload-key.jks

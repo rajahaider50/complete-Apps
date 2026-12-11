@@ -141,6 +141,10 @@ test('patients & privacy: owner/admin read only; others denied; secrets/otpSessi
   await assertSucceeds(getDoc(doc(admin, 'patients/patient_1')));
   await assertFails(getDoc(doc(patient2, 'patients/patient_1')));
 
+  // Patient owner can soft-delete ACTIVE -> DELETED; cannot delete another patient
+  await assertFails(updateDoc(doc(patient2, 'patients/patient_1'), { status: 'DELETED' }));
+  await assertSucceeds(updateDoc(doc(patient1, 'patients/patient_1'), { status: 'DELETED' }));
+
   // Secrets & OTP sessions blocked for everyone including admin client SDK
   await assertFails(getDoc(doc(admin, 'secrets/whatsapp')));
   await assertFails(setDoc(doc(admin, 'secrets/whatsapp'), { token: 'hack' }));
@@ -221,7 +225,7 @@ test('appointments, slotLocks, anti-double-booking, and immutable reviews', asyn
   await assertSucceeds(updateDoc(doc(pro, 'appointments/appt_1'), { status: 'CONFIRMED' }));
   await assertSucceeds(updateDoc(doc(pro, 'appointments/appt_1'), { status: 'COMPLETED' }));
 
-  // Patient reviews once (batch with appointment rating field)
+  // Patient reviews once (batch with appointment rating field + pro aggregate update)
   const reviewBatch = writeBatch(p1);
   reviewBatch.set(doc(p1, 'reviews/appt_1'), {
     id: 'appt_1',
@@ -235,7 +239,15 @@ test('appointments, slotLocks, anti-double-booking, and immutable reviews', asyn
   reviewBatch.update(doc(p1, 'appointments/appt_1'), {
     rating: { stars: 5, comment: 'Very caring, on time' },
   });
+  reviewBatch.update(doc(p1, 'professionals/pro_1'), {
+    avgRating: 5.0,
+    totalRatings: 1,
+    updatedAt: serverTimestamp(),
+  });
   await assertSucceeds(reviewBatch.commit());
+
+  // Patient cannot tamper with unrelated professional fields
+  await assertFails(updateDoc(doc(p1, 'professionals/pro_1'), { feePKR: 100 }));
 
   // Review is immutable
   await assertFails(updateDoc(doc(p1, 'reviews/appt_1'), { stars: 1 }));

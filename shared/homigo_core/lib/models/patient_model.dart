@@ -86,6 +86,62 @@ class Patient {
       isDemo: map['isDemo'] == true,
     );
   }
+
+  Map<String, dynamic> toProfileMap() => <String, dynamic>{
+        'fullName': fullName.trim(),
+        'age': age,
+        'gender': gender.value,
+        'city': city,
+        'medicalNotes':
+            medicalNotes?.trim().isNotEmpty == true ? medicalNotes!.trim() : null,
+        'emergencyContact': emergencyContact != null &&
+                emergencyContact!.name.trim().isNotEmpty &&
+                emergencyContact!.phone.trim().isNotEmpty
+            ? emergencyContact!.toMap()
+            : null,
+        'avatarUrl': avatarUrl,
+        'avatarStyle': avatarStyle,
+        'languagePref': languagePref.code,
+        if (consents != null) 'consents': consents!.toMap(),
+      };
+
+  Patient copyWith({
+    String? fullName,
+    int? age,
+    Gender? gender,
+    String? city,
+    String? medicalNotes,
+    bool clearMedicalNotes = false,
+    EmergencyContact? emergencyContact,
+    bool clearEmergencyContact = false,
+    String? avatarUrl,
+    bool clearAvatarUrl = false,
+    String? avatarStyle,
+    LanguageCode? languagePref,
+    PatientConsents? consents,
+    PatientStatus? status,
+  }) {
+    return Patient(
+      id: id,
+      fullName: fullName ?? this.fullName,
+      age: age ?? this.age,
+      gender: gender ?? this.gender,
+      city: city ?? this.city,
+      phone: phone,
+      medicalNotes:
+          clearMedicalNotes ? null : (medicalNotes ?? this.medicalNotes),
+      emergencyContact: clearEmergencyContact
+          ? null
+          : (emergencyContact ?? this.emergencyContact),
+      avatarUrl: clearAvatarUrl ? null : (avatarUrl ?? this.avatarUrl),
+      avatarStyle: avatarStyle ?? this.avatarStyle,
+      languagePref: languagePref ?? this.languagePref,
+      consents: consents ?? this.consents,
+      status: status ?? this.status,
+      totalBookings: totalBookings,
+      isDemo: isDemo,
+    );
+  }
 }
 
 class FamilyMember {

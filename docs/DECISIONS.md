@@ -56,3 +56,12 @@ Every decision, sensible default (Rule R7), or free-tier trade-off (Rule R5) is 
 - **Reason:** Matches §9 Professional navigation rules and prevents accidental schedule/booking actions before Admin approval while giving clear feedback if deep-linked.
 - **How to change:** Adjust `_ProfessionalShell` and `_ApprovedGate` in `professional/lib/core/router/app_router.dart`.
 
+## DEC-010: Root `APK/` Mirror Folder Alongside App-Level APKs
+- **Decision:** Created root `APK/patient/` and `APK/professional/` folders and updated `.github/workflows/build-apk.yml` + `docs/BUILD.md` so every release build copies `HomigoCare-Patient.apk` and `HomigoCare-Professional.apk` both to `<app>/HomigoCare-*.apk` (§14.1) and `APK/<app>/HomigoCare-*.apk`.
+- **Reason:** Owner explicitly requested dedicated root `APK/patient/` and `APK/professional/` folders so compiled APK artifacts stay easy to locate and verify on every update.
+- **How to change:** Remove the `APK/` copy steps in `.github/workflows/build-apk.yml` and `docs/BUILD.md` if only `<app>/HomigoCare-*.apk` paths are desired.
+
+## DEC-011: Patient Rating Aggregate Rule & Custom Vector Portrait Avatars
+- **Decision:** Updated `firebase/firestore.rules` to allow a signed-in `patient` updating an `APPROVED` professional document **exclusively** for `['avgRating', 'totalRatings', 'updatedAt']` with `totalRatings == old + 1` and `avgRating` bounded in `[1.0, 5.0]` (never `feePKR`, `status`, or `documents`), and built `PatientAvatarWidget` using 6 non-emoji `CustomPainter` portrait medallions styled from `HomigoColors` tokens.
+- **Reason:** Free-tier Spark backend uses no Cloud Functions, so P10's atomic review + average rating batch runs directly from the Patient client safely via strict field-whitelist rules, while `PatientAvatarWidget` satisfies §7.2 (no emoji icons or placeholder grey circles).
+- **How to change:** Tighten rating calculation to a Cloud Function later if migrating off Spark, or swap `PatientAvatarWidget` presets with PNG portraits in `patient/assets/images/`.

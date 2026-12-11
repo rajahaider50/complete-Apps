@@ -11,9 +11,9 @@
 3. Optional GitHub Secrets for Firebase Android configuration (since `google-services.json` is gitignored):
    - `PATIENT_GOOGLE_SERVICES_JSON_B64` (base64 of `patient/android/app/google-services.json`)
    - `PROFESSIONAL_GOOGLE_SERVICES_JSON_B64` (base64 of `professional/android/app/google-services.json`)
-4. Download the workflow artifacts `HomigoCare-Patient-APK` and `HomigoCare-Professional-APK`, and place the `.apk` files at:
-   - `patient/HomigoCare-Patient.apk`
-   - `professional/HomigoCare-Professional.apk`
+4. Download the workflow artifacts `HomigoCare-Patient-APK` and `HomigoCare-Professional-APK` (each archive already places a copy under `APK/patient/` and `APK/professional/`), or copy the `.apk` files directly to:
+   - `APK/patient/HomigoCare-Patient.apk` (and `patient/HomigoCare-Patient.apk`)
+   - `APK/professional/HomigoCare-Professional.apk` (and `professional/HomigoCare-Professional.apk`)
 
 ---
 
@@ -38,7 +38,9 @@ flutter pub get
 flutter analyze
 flutter test
 flutter build apk --release --dart-define=HOMIGO_API_BASE_URL=https://your-vercel-project.vercel.app/api
+mkdir -p ../APK/patient
 cp build/app/outputs/flutter-apk/app-release.apk ./HomigoCare-Patient.apk
+cp build/app/outputs/flutter-apk/app-release.apk ../APK/patient/HomigoCare-Patient.apk
 ```
 
 ### 3. Build Professional App APK (`pk.homigocare.professional`)
@@ -48,7 +50,9 @@ flutter pub get
 flutter analyze
 flutter test
 flutter build apk --release --dart-define=HOMIGO_API_BASE_URL=https://your-vercel-project.vercel.app/api
+mkdir -p ../APK/professional
 cp build/app/outputs/flutter-apk/app-release.apk ./HomigoCare-Professional.apk
+cp build/app/outputs/flutter-apk/app-release.apk ../APK/professional/HomigoCare-Professional.apk
 ```
 
 ### Signing Note

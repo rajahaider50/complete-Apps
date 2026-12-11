@@ -53,6 +53,17 @@ service cloud.firestore {
           || (resource.data.status == 'DRAFT' && request.resource.data.status == 'PENDING')
           || (resource.data.status == 'REJECTED' && request.resource.data.status == 'PENDING')
         )
+      ) || (
+        isPatient()
+        && resource.data.status == 'APPROVED'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'avgRating', 'totalRatings', 'updatedAt'
+        ])
+        && request.resource.data.totalRatings is int
+        && request.resource.data.totalRatings == (('totalRatings' in resource.data ? resource.data.totalRatings : 0) + 1)
+        && request.resource.data.avgRating is number
+        && request.resource.data.avgRating >= 1.0
+        && request.resource.data.avgRating <= 5.0
       );
 
       allow delete: if isAdmin();
@@ -72,8 +83,12 @@ service cloud.firestore {
         && isPatient()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
           'fullName', 'age', 'gender', 'city', 'medicalNotes', 'emergencyContact',
-          'avatarUrl', 'avatarStyle', 'languagePref', 'consents', 'updatedAt'
+          'avatarUrl', 'avatarStyle', 'languagePref', 'consents', 'status', 'updatedAt'
         ])
+        && (
+          request.resource.data.status == resource.data.status
+          || (resource.data.status == 'ACTIVE' && request.resource.data.status == 'DELETED')
+        )
       );
 
       allow delete: if isAdmin();

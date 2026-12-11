@@ -13,10 +13,10 @@ Until the owner uploads real licence-clean photographs/illustrations (or uploads
 
 | Asset | Size | Used in | Cloudinary Public ID Target | Status |
 |---|---|---|---|---|
-| Home promo banner (real photo) | `1080x540` | Patient Home (P4) | `homigo/ui/home_promo_banner` | Pending upload |
-| Onboarding photos x3 | `1080x1350` | Patient Onboarding (P1) | `homigo/ui/onboarding_1..3` | Pending upload |
+| Home promo banner (real photo) | `1080x540` | Patient Home (P4) | `patient/assets/images/home_promo_banner.jpg` | Generated & bundled |
+| Onboarding photos x3 | `1080x1350` | Patient Onboarding (P1) | `patient/assets/images/onboarding_1..3.jpg` | Generated & bundled |
 | Professional portraits x13 (10 approved, 2 pending, 1 rejected) | `800x800` square, face centred | Seed data, lists, detail (P5, P6, A3–A5) | `homigo/demo/pro_01..13` | Pending upload |
-| Illustrated patient avatars x6 | `512x512` | Patient profile avatar picker (P3, P12) | `homigo/ui/avatar_01..06` | Pending upload |
+| Illustrated patient avatars x6 | `512x512` | Patient profile avatar picker (P3, P12) | Built-in custom vector medallions (`PatientAvatarPicker`) + Cloudinary upload | Bundled (code) |
 | Empty-state pictures x5 (no appointments, no results, no notifications, offline, error) | `720x540` | All apps | `homigo/ui/empty_appointments`, `empty_results`, `empty_notifications`, `empty_offline`, `empty_error` | Pending upload |
 | Chat sample avatars | `256x256` | Patient Chat UI-only (P11) | `homigo/ui/chat_avatar_1..3` | Pending upload |
 | Sample demo documents x3 (clearly fake CNIC / licence / degree images) | `1200x800` | Seed documents for Admin viewer (A4) | `homigo/demo/doc_cnic_demo`, `doc_license_demo`, `doc_degree_demo` (authenticated) | Pending upload |

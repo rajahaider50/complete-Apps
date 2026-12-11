@@ -13,7 +13,7 @@ Status values: `TODO` · `WIP` · `DONE` · `VERIFIED` (or `BLOCKED`)
 | INF-06 | EmailJS notifications | admin/api | TypeScript, EmailJS REST | `admin/api/_lib/emailjs.ts`, `admin/api/_lib/handlers.ts` | DONE |
 | INF-07 | Health endpoint + Setup Wizard data | admin/api | TypeScript | `admin/api/_lib/handlers.ts`, `admin/api/[...path].ts` | DONE |
 | INF-08 | Vercel deployment config + env checklist | admin | Vercel, `.env.example` | `admin/vercel.json`, `admin/.env.example`, `admin/tsconfig.api.json`, `docs/SETUP_CHECKLIST.md` | DONE |
-| INF-09 | Shared design tokens, widgets, i18n, NativeBridge | shared | Dart, Kotlin, CSS tokens | `shared/homigo_core/lib/design/*`, `shared/homigo_core/lib/l10n/*`, `shared/homigo_core/lib/widgets/*`, `shared/homigo_core/lib/services/*`, `admin/src/styles/tokens.css`, `admin/tailwind.config.js` | DONE (182/182 EN/UR parity verified; Flutter test CI-pending) |
+| INF-09 | Shared design tokens, widgets, i18n, NativeBridge | shared | Dart, Kotlin, CSS tokens | `shared/homigo_core/lib/design/*`, `shared/homigo_core/lib/l10n/*`, `shared/homigo_core/lib/widgets/*`, `shared/homigo_core/lib/services/*`, `admin/src/styles/tokens.css`, `admin/tailwind.config.js` | DONE (286/286 EN/UR parity verified; Flutter test CI-pending) |
 
 ## Admin Panel Screens (A1–A10)
 | ID | Feature | Project | Technology | Done in file | Status |
@@ -46,43 +46,43 @@ Status values: `TODO` · `WIP` · `DONE` · `VERIFIED` (or `BLOCKED`)
 ## Patient App Screens (P1–P12 + Emergency)
 | ID | Feature | Project | Technology | Done in file | Status |
 |---|---|---|---|---|---|
-| P1 | Splash + Onboarding (3 slides, language pill, disclaimer) | patient | Flutter/Dart | — | TODO |
-| P2 | Login Phone + OTP + first-time consent | patient | Flutter/Dart | — | TODO |
-| P3 | Create / Edit Profile (avatar picker, medical notes, emergency contact) | patient | Flutter/Dart, Firestore | — | TODO |
-| P4 | Home (greeting, search, specialty chips, top rated, banner, coming soon) | patient | Flutter/Dart, Firestore | — | TODO |
-| P5 | Professionals List + Filters (search, filter sheet, sort, Hero) | patient | Flutter/Dart, Firestore | — | TODO |
-| P6 | Professional Detail (verified info sheet, reviews, call/share/book) | patient | Flutter/Dart, Kotlin | — | TODO |
-| P7 | Book Appointment (4-step wizard, live slotLocks transaction, calendar intent) | patient | Flutter/Dart, Firestore, Kotlin | — | TODO |
-| P8 | Appointments (Upcoming/Past/Cancelled, reschedule, cancel, proUnavailable) | patient | Flutter/Dart, Firestore | — | TODO |
-| P9 | Notifications (grouped by day, unread dot, 1h reminder) | patient | Flutter/Dart, Kotlin | — | TODO |
-| P10 | Rating & Review (bottom sheet, 1-5 stars, avg transaction) | patient | Flutter/Dart, Firestore | — | TODO |
-| P11 | Chat (UI-only realistic sample + disabled input) | patient | Flutter/Dart | — | TODO |
-| P12 | Profile / Settings (family members, EN/UR, FAQ, delete account, logout) | patient | Flutter/Dart, Firestore | — | TODO |
-| P-EMERG | Emergency Info Sheet (call 1122 + emergency contact, no dispatch claim) | patient | Flutter/Dart, Kotlin | — | TODO |
+| P1 | Splash + Onboarding (3 slides, language pill, disclaimer) | patient | Flutter/Dart | `patient/lib/features/auth/splash_screen.dart`, `patient/lib/features/auth/onboarding_screen.dart`, `patient/assets/images/onboarding_*.jpg` | DONE (Flutter/APK CI-pending) |
+| P2 | Login Phone + OTP + first-time consent | patient | Flutter/Dart | `patient/lib/features/auth/login_screen.dart`, `patient/lib/features/auth/consent_screen.dart` | DONE (Flutter/APK CI-pending) |
+| P3 | Create / Edit Profile (avatar picker, medical notes, emergency contact) | patient | Flutter/Dart, Firestore | `patient/lib/features/profile/profile_setup_screen.dart`, `patient/lib/core/widgets/patient_avatar.dart`, `patient/lib/core/services/patient_repository.dart` | DONE (Flutter/APK CI-pending) |
+| P4 | Home (greeting, search, specialty chips, top rated, banner, coming soon) | patient | Flutter/Dart, Firestore | `patient/lib/features/home/home_screen.dart`, `patient/assets/images/home_promo_banner.jpg` | DONE (Flutter/APK CI-pending) |
+| P5 | Professionals List + Filters (search, filter sheet, sort, Hero) | patient | Flutter/Dart, Firestore | `patient/lib/features/professionals/professionals_list_screen.dart` | DONE (Flutter/APK CI-pending) |
+| P6 | Professional Detail (verified info sheet, reviews, call/share/book) | patient | Flutter/Dart, Kotlin | `patient/lib/features/professionals/professional_detail_screen.dart`, `patient/android/app/src/main/kotlin/pk/homigocare/patient/MainActivity.kt` | DONE (Flutter/APK CI-pending) |
+| P7 | Book Appointment (4-step wizard, live slotLocks transaction, calendar intent) | patient | Flutter/Dart, Firestore, Kotlin | `patient/lib/features/booking/booking_wizard_screen.dart`, `patient/lib/core/services/patient_repository.dart`, `patient/android/app/src/main/kotlin/pk/homigocare/patient/ReminderWorker.kt` | DONE (slotLocks rule VERIFIED; Flutter/APK CI-pending) |
+| P8 | Appointments (Upcoming/Past/Cancelled, reschedule, cancel, proUnavailable) | patient | Flutter/Dart, Firestore | `patient/lib/features/appointments/appointments_screen.dart`, `patient/lib/features/appointments/appointment_detail_screen.dart`, `patient/lib/core/services/patient_repository.dart` | DONE (Flutter/APK CI-pending) |
+| P9 | Notifications (grouped by day, unread dot, 1h reminder) | patient | Flutter/Dart, Kotlin | `patient/lib/features/notifications/notifications_screen.dart`, `patient/lib/core/services/fcm_service.dart`, `patient/android/app/src/main/kotlin/pk/homigocare/patient/ReminderWorker.kt` | DONE (Flutter/APK CI-pending) |
+| P10 | Rating & Review (bottom sheet, 1-5 stars, avg transaction) | patient | Flutter/Dart, Firestore | `patient/lib/features/appointments/rating_sheet.dart`, `patient/lib/core/services/patient_repository.dart`, `firebase/firestore.rules` | DONE (rating rule VERIFIED; Flutter/APK CI-pending) |
+| P11 | Chat (UI-only realistic sample + disabled input) | patient | Flutter/Dart | `patient/lib/features/chat/chat_screen.dart` | DONE (Flutter/APK CI-pending) |
+| P12 | Profile / Settings (family members, EN/UR, FAQ, delete account, logout) | patient | Flutter/Dart, Firestore | `patient/lib/features/profile/profile_screen.dart`, `patient/lib/features/profile/family_members_screen.dart`, `firebase/firestore.rules` | DONE (soft-delete rule VERIFIED; Flutter/APK CI-pending) |
+| P-EMERG | Emergency Info Sheet (call 1122 + emergency contact, no dispatch claim) | patient | Flutter/Dart, Kotlin | `patient/lib/features/emergency/emergency_sheet.dart`, `patient/android/app/src/main/kotlin/pk/homigocare/patient/MainActivity.kt` | DONE (Flutter/APK CI-pending) |
 
 ## Additions (§11.2 — owner may keep/remove)
 | ID | Feature | Keep/Remove | Project | Done in file | Status |
 |---|---|---|---|---|---|
-| ADD-01 | Emergency info sheet with native Call 1122 | Keep (default) | patient | — | TODO |
-| ADD-02 | Red-flag check in booking | Keep (default) | patient | — | TODO |
-| ADD-03 | Consent screen (Terms, Privacy, unticked separate checkboxes) | Keep (default) | patient | — | TODO |
+| ADD-01 | Emergency info sheet with native Call 1122 | Keep (default) | patient | `patient/lib/features/emergency/emergency_sheet.dart`, `patient/lib/features/home/home_screen.dart`, `patient/lib/features/profile/profile_screen.dart` | DONE (Flutter/APK CI-pending) |
+| ADD-02 | Red-flag check in booking | Keep (default) | patient | `patient/lib/features/booking/booking_wizard_screen.dart`, `patient/test/patient_widget_test.dart` | DONE (Flutter/APK CI-pending) |
+| ADD-03 | Consent screen (Terms, Privacy, unticked separate checkboxes) | Keep (default) | patient | `patient/lib/features/auth/consent_screen.dart`, `patient/core/router/app_router.dart`, `patient/test/patient_widget_test.dart` | DONE (Flutter/APK CI-pending) |
 | ADD-04 | Audit log + Activity page | Keep (default) | admin | `admin/src/pages/ActivityLogPage.tsx`, `admin/api/_lib/handlers.ts` | DONE |
 | ADD-05 | Integrations & Setup Wizard + health check in Admin | Keep (default) | admin | `admin/src/pages/IntegrationsPage.tsx`, `admin/api/_lib/handlers.ts` | DONE |
-| ADD-06 | Demo Mode, demo-phone whitelist, demo reset | Keep (default) | admin/api, apps | `admin/api/_lib/otp.ts`, `admin/api/_lib/bootstrap.ts`, `professional/lib/features/auth/login_screen.dart` | VERIFIED (API + emulator) / DONE (pro app; patient Stage 3) |
+| ADD-06 | Demo Mode, demo-phone whitelist, demo reset | Keep (default) | admin/api, apps | `admin/api/_lib/otp.ts`, `admin/api/_lib/bootstrap.ts`, `professional/lib/features/auth/login_screen.dart`, `patient/lib/features/auth/login_screen.dart` | VERIFIED (API + emulator) / DONE (pro & patient; Flutter CI-pending) |
 | ADD-07 | Email (EmailJS) and WhatsApp notifications on key events | Keep (default) | admin/api | `admin/api/_lib/emailjs.ts`, `admin/api/_lib/whatsapp.ts`, `admin/api/_lib/handlers.ts` | DONE (mock WA) |
 | ADD-08 | Private real document upload (Cloudinary authenticated) | Keep (default) | professional, admin | `admin/api/_lib/cloudinary.ts`, `shared/homigo_core/lib/services/api_client.dart`, `professional/lib/features/registration/registration_wizard_screen.dart` | DONE (live upload awaits Cloudinary env) |
-| ADD-09 | "Online now" presence (RTDB) | Keep (default) | all | `firebase/database.rules.json`, `admin/src/pages/DashboardPage.tsx`, `professional/lib/core/services/professional_repository.dart`, `professional/lib/features/dashboard/dashboard_screen.dart` | DONE (pro + admin; patient Stage 3) |
-| ADD-10 | Offline banner + Firestore cache | Keep (default) | all | `admin/src/components/States.tsx`, `shared/homigo_core/lib/widgets/homigo_states.dart`, `professional/lib/main.dart` | DONE (pro + admin; patient Stage 3) |
+| ADD-09 | "Online now" presence (RTDB) | Keep (default) | all | `firebase/database.rules.json`, `admin/src/pages/DashboardPage.tsx`, `professional/lib/core/services/professional_repository.dart`, `patient/lib/core/services/patient_repository.dart` | DONE (pro, patient & admin) |
+| ADD-10 | Offline banner + Firestore cache | Keep (default) | all | `admin/src/components/States.tsx`, `shared/homigo_core/lib/widgets/homigo_states.dart`, `professional/lib/main.dart`, `patient/lib/main.dart` | DONE (pro, patient & admin) |
 | ADD-11 | Public-profile preview for professionals | Keep (default) | professional | `professional/lib/features/profile/public_preview_sheet.dart`, `professional/lib/features/profile/profile_screen.dart` | DONE (Flutter/APK CI-pending) |
-| ADD-12 | Real Add-to-Calendar | Keep (default) | patient, Kotlin | `shared/homigo_core/lib/services/native_bridge.dart`, `professional/android/app/src/main/kotlin/pk/homigocare/professional/MainActivity.kt` | WIP (MethodChannel bridge + handler ready; patient booking wiring Stage 3) |
-| ADD-13 | FCM push notifications via Vercel (optional, last) | Keep (last) | all | `professional/lib/core/services/fcm_service.dart`, `professional/lib/features/notifications/notifications_screen.dart` | DONE (pro app; patient Stage 3) |
-| ADD-14 | Coming Soon tiles (Lab, Pharmacy, Equipment, Hospital Support) | Keep (default) | patient | — | TODO |
+| ADD-12 | Real Add-to-Calendar | Keep (default) | patient, Kotlin | `shared/homigo_core/lib/services/native_bridge.dart`, `patient/android/app/src/main/kotlin/pk/homigocare/patient/MainActivity.kt`, `patient/lib/features/booking/booking_wizard_screen.dart` | DONE (Flutter/Gradle CI-pending) |
+| ADD-13 | FCM push notifications via Vercel (optional, last) | Keep (last) | all | `professional/lib/core/services/fcm_service.dart`, `patient/lib/core/services/fcm_service.dart`, `patient/lib/features/notifications/notifications_screen.dart` | DONE (pro & patient) |
+| ADD-14 | Coming Soon tiles (Lab, Pharmacy, Equipment, Hospital Support) | Keep (default) | patient | `patient/lib/features/home/home_screen.dart` | DONE (Flutter/APK CI-pending) |
 | ADD-15 | "Accepting bookings" pause toggle | Keep (default) | professional | `professional/lib/features/dashboard/dashboard_screen.dart`, `professional/lib/core/services/professional_repository.dart` | DONE (Flutter/APK CI-pending) |
-| ADD-16 | Accessibility pass: TalkBack, 48dp targets, 1.3x font scale, contrast | Keep (default) | all | `shared/homigo_core/lib/widgets/*`, `shared/homigo_core/lib/design/*`, `professional/lib/*` | DONE (pro + shared; patient Stage 3) |
+| ADD-16 | Accessibility pass: TalkBack, 48dp targets, 1.3x font scale, contrast | Keep (default) | all | `shared/homigo_core/lib/widgets/*`, `shared/homigo_core/lib/design/*`, `professional/lib/*`, `patient/lib/*` | DONE (shared, pro & patient; Flutter CI-pending) |
 | ADD-17 | Admin CSV export of appointments | Keep (default) | admin | `admin/src/pages/AppointmentsPage.tsx`, `admin/src/lib/helpers.ts` | VERIFIED |
 
 ## QA & Release
 | ID | Feature | Project | Technology | Done in file | Status |
 |---|---|---|---|---|---|
-| QA-01 | Rules tests, unit/widget tests, manual matrix, 3x demo rehearsal | all | emulator, flutter test, vitest | — | TODO |
-| REL-01 | APK patient, APK professional, Admin URL, docs, demo card | all | Flutter, GitHub Actions, Vercel | `.github/workflows/build-apk.yml`, `docs/BUILD.md` | WIP |
+| QA-01 | Rules tests, unit/widget tests, manual matrix, 3x demo rehearsal | all | emulator, flutter test, vitest | `firebase/rules-tests/rules.test.mjs`, `patient/test/patient_widget_test.dart`, `professional/test/professional_widget_test.dart` | WIP (Stage 4 Integration QA) |
+| REL-01 | APK patient, APK professional, Admin URL, docs, demo card | all | Flutter, GitHub Actions, Vercel | `.github/workflows/build-apk.yml`, `docs/BUILD.md`, `APK/patient/README.md`, `APK/professional/README.md`, `patient/README.md`, `professional/README.md` | WIP (APK folders & CI pipeline ready; Flutter CI compile pending) |
