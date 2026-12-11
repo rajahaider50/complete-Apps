@@ -53,15 +53,29 @@ test('professionals: owner creates PENDING; patient cannot approve; admin approv
   const patientDb = patientCtx.firestore();
   const adminDb = adminCtx.firestore();
 
-  // Professional creates own profile with status PENDING
-  await assertSucceeds(
-    setDoc(doc(proDb, 'professionals/pro_923017654321'), {
+  // Professional can transition DRAFT stub (from /api/otp/verify) -> PENDING, but NOT -> APPROVED
+  await testEnv.withSecurityRulesDisabled(async (ctx) => {
+    await setDoc(doc(ctx.firestore(), 'professionals/pro_923017654321'), {
       id: 'pro_923017654321',
-      fullName: 'Dr. Ayesha Khan',
-      status: 'PENDING',
+      fullName: '',
+      status: 'DRAFT',
       avgRating: 0,
       totalRatings: 0,
       acceptingBookings: true,
+    });
+  });
+
+  await assertFails(
+    updateDoc(doc(proDb, 'professionals/pro_923017654321'), {
+      status: 'APPROVED',
+      fullName: 'Dr. Ayesha Khan',
+    }),
+  );
+
+  await assertSucceeds(
+    updateDoc(doc(proDb, 'professionals/pro_923017654321'), {
+      fullName: 'Dr. Ayesha Khan',
+      status: 'PENDING',
     }),
   );
 

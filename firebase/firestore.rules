@@ -50,6 +50,7 @@ service cloud.firestore {
         ])
         && (
           request.resource.data.status == resource.data.status
+          || (resource.data.status == 'DRAFT' && request.resource.data.status == 'PENDING')
           || (resource.data.status == 'REJECTED' && request.resource.data.status == 'PENDING')
         )
       );

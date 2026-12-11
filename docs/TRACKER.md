@@ -13,7 +13,7 @@ Status values: `TODO` · `WIP` · `DONE` · `VERIFIED` (or `BLOCKED`)
 | INF-06 | EmailJS notifications | admin/api | TypeScript, EmailJS REST | `admin/api/_lib/emailjs.ts`, `admin/api/_lib/handlers.ts` | DONE |
 | INF-07 | Health endpoint + Setup Wizard data | admin/api | TypeScript | `admin/api/_lib/handlers.ts`, `admin/api/[...path].ts` | DONE |
 | INF-08 | Vercel deployment config + env checklist | admin | Vercel, `.env.example` | `admin/vercel.json`, `admin/.env.example`, `admin/tsconfig.api.json`, `docs/SETUP_CHECKLIST.md` | DONE |
-| INF-09 | Shared design tokens, widgets, i18n, NativeBridge | shared | Dart, Kotlin, CSS tokens | `shared/homigo_core/lib/design/*`, `shared/homigo_core/lib/l10n/*`, `admin/src/styles/tokens.css`, `admin/tailwind.config.js` | WIP |
+| INF-09 | Shared design tokens, widgets, i18n, NativeBridge | shared | Dart, Kotlin, CSS tokens | `shared/homigo_core/lib/design/*`, `shared/homigo_core/lib/l10n/*`, `shared/homigo_core/lib/widgets/*`, `shared/homigo_core/lib/services/*`, `admin/src/styles/tokens.css`, `admin/tailwind.config.js` | DONE (182/182 EN/UR parity verified; Flutter test CI-pending) |
 
 ## Admin Panel Screens (A1–A10)
 | ID | Feature | Project | Technology | Done in file | Status |
@@ -32,16 +32,16 @@ Status values: `TODO` · `WIP` · `DONE` · `VERIFIED` (or `BLOCKED`)
 ## Professional App Screens (D1–D9 + Notifications)
 | ID | Feature | Project | Technology | Done in file | Status |
 |---|---|---|---|---|---|
-| D1 | Splash + Login (phone + OTP, demo box, disclaimer) | professional | Flutter/Dart | — | TODO |
-| D2 | Registration 1/3 Personal (photo crop + Kotlin compress + upload) | professional | Flutter/Dart, Kotlin | — | TODO |
-| D3 | Registration 2/3 Professional (type -> specialty, fee, bio) | professional | Flutter/Dart | — | TODO |
-| D4 | Registration 3/3 Documents (CNIC/Licence/Degree private upload) | professional | Flutter/Dart, Cloudinary | — | TODO |
-| D5 | Status Screen (live PENDING/APPROVED/REJECTED/SUSPENDED + re-apply) | professional | Flutter/Dart, Firestore | — | TODO |
-| D6 | Dashboard (stats, next 3, quick actions, presence/accepting) | professional | Flutter/Dart, Firestore, RTDB | — | TODO |
-| D7 | Appointments (Requests/Upcoming/Past, Accept/Decline/Complete/Cancel) | professional | Flutter/Dart, Firestore | — | TODO |
-| D8 | Availability (Mon-Sun toggles, time pickers, slot length, off-dates) | professional | Flutter/Dart, Firestore | — | TODO |
-| D9 | Profile / Settings (edit fields, public preview, EN/UR, logout) | professional | Flutter/Dart | — | TODO |
-| D-NOTIF | In-app notifications + 1h WorkManager reminder | professional | Flutter/Dart, Kotlin | — | TODO |
+| D1 | Splash + Login (phone + OTP, demo box, disclaimer) | professional | Flutter/Dart | `professional/lib/features/auth/splash_screen.dart`, `professional/lib/features/auth/login_screen.dart` | DONE (Flutter/APK CI-pending) |
+| D2 | Registration 1/3 Personal (photo crop + Kotlin compress + upload) | professional | Flutter/Dart, Kotlin | `professional/lib/features/registration/registration_wizard_screen.dart`, `professional/lib/features/registration/registration_draft.dart`, `professional/android/app/src/main/kotlin/pk/homigocare/professional/ImageCompressionHelper.kt` | DONE (Flutter/Gradle CI-pending) |
+| D3 | Registration 2/3 Professional (type -> specialty, fee, bio) | professional | Flutter/Dart | `professional/lib/features/registration/registration_wizard_screen.dart` | DONE (Flutter/APK CI-pending) |
+| D4 | Registration 3/3 Documents (CNIC/Licence/Degree private upload) | professional | Flutter/Dart, Cloudinary | `professional/lib/features/registration/registration_wizard_screen.dart`, `professional/lib/core/services/professional_repository.dart`, `firebase/firestore.rules` | DONE (DRAFT->PENDING rule VERIFIED; Flutter/APK CI-pending) |
+| D5 | Status Screen (live PENDING/APPROVED/REJECTED/SUSPENDED + re-apply) | professional | Flutter/Dart, Firestore | `professional/lib/features/status/status_screen.dart`, `professional/lib/core/router/app_router.dart` | DONE (Flutter/APK CI-pending) |
+| D6 | Dashboard (stats, next 3, quick actions, presence/accepting) | professional | Flutter/Dart, Firestore, RTDB | `professional/lib/features/dashboard/dashboard_screen.dart`, `professional/lib/core/services/professional_repository.dart` | DONE (Flutter/APK CI-pending) |
+| D7 | Appointments (Requests/Upcoming/Past, Accept/Decline/Complete/Cancel) | professional | Flutter/Dart, Firestore | `professional/lib/features/appointments/appointments_screen.dart`, `professional/lib/core/services/professional_repository.dart` | DONE (Flutter/APK CI-pending) |
+| D8 | Availability (Mon-Sun toggles, time pickers, slot length, off-dates) | professional | Flutter/Dart, Firestore | `professional/lib/features/availability/availability_screen.dart`, `shared/homigo_core/lib/utils/slot_utils.dart` | DONE (Flutter/APK CI-pending) |
+| D9 | Profile / Settings (edit fields, public preview, EN/UR, logout) | professional | Flutter/Dart | `professional/lib/features/profile/profile_screen.dart`, `professional/lib/features/profile/public_preview_sheet.dart` | DONE (Flutter/APK CI-pending) |
+| D-NOTIF | In-app notifications + 1h WorkManager reminder | professional | Flutter/Dart, Kotlin | `professional/lib/features/notifications/notifications_screen.dart`, `professional/lib/core/services/fcm_service.dart`, `professional/android/app/src/main/kotlin/pk/homigocare/professional/ReminderWorker.kt`, `MainActivity.kt` | DONE (Flutter/Gradle CI-pending) |
 
 ## Patient App Screens (P1–P12 + Emergency)
 | ID | Feature | Project | Technology | Done in file | Status |
@@ -68,17 +68,17 @@ Status values: `TODO` · `WIP` · `DONE` · `VERIFIED` (or `BLOCKED`)
 | ADD-03 | Consent screen (Terms, Privacy, unticked separate checkboxes) | Keep (default) | patient | — | TODO |
 | ADD-04 | Audit log + Activity page | Keep (default) | admin | `admin/src/pages/ActivityLogPage.tsx`, `admin/api/_lib/handlers.ts` | DONE |
 | ADD-05 | Integrations & Setup Wizard + health check in Admin | Keep (default) | admin | `admin/src/pages/IntegrationsPage.tsx`, `admin/api/_lib/handlers.ts` | DONE |
-| ADD-06 | Demo Mode, demo-phone whitelist, demo reset | Keep (default) | admin/api, apps | `admin/api/_lib/otp.ts`, `admin/api/_lib/bootstrap.ts`, `admin/src/pages/SettingsPage.tsx` | VERIFIED (API + emulator) / WIP (apps) |
+| ADD-06 | Demo Mode, demo-phone whitelist, demo reset | Keep (default) | admin/api, apps | `admin/api/_lib/otp.ts`, `admin/api/_lib/bootstrap.ts`, `professional/lib/features/auth/login_screen.dart` | VERIFIED (API + emulator) / DONE (pro app; patient Stage 3) |
 | ADD-07 | Email (EmailJS) and WhatsApp notifications on key events | Keep (default) | admin/api | `admin/api/_lib/emailjs.ts`, `admin/api/_lib/whatsapp.ts`, `admin/api/_lib/handlers.ts` | DONE (mock WA) |
-| ADD-08 | Private real document upload (Cloudinary authenticated) | Keep (default) | professional, admin | `admin/api/_lib/cloudinary.ts`, `admin/src/pages/ProfessionalDetailPage.tsx` | WIP (admin done; pro app Stage 2) |
-| ADD-09 | "Online now" presence (RTDB) | Keep (default) | all | `firebase/database.rules.json`, `admin/src/pages/DashboardPage.tsx`, `admin/api/_lib/bootstrap.ts` | WIP (admin + RTDB done; apps Stage 2/3) |
-| ADD-10 | Offline banner + Firestore cache | Keep (default) | all | `admin/src/components/States.tsx`, `admin/src/lib/firebase.ts` | WIP (admin done; apps Stage 2/3) |
-| ADD-11 | Public-profile preview for professionals | Keep (default) | professional | — | TODO |
-| ADD-12 | Real Add-to-Calendar | Keep (default) | patient, Kotlin | — | TODO |
-| ADD-13 | FCM push notifications via Vercel (optional, last) | Keep (last) | all | — | TODO |
+| ADD-08 | Private real document upload (Cloudinary authenticated) | Keep (default) | professional, admin | `admin/api/_lib/cloudinary.ts`, `shared/homigo_core/lib/services/api_client.dart`, `professional/lib/features/registration/registration_wizard_screen.dart` | DONE (live upload awaits Cloudinary env) |
+| ADD-09 | "Online now" presence (RTDB) | Keep (default) | all | `firebase/database.rules.json`, `admin/src/pages/DashboardPage.tsx`, `professional/lib/core/services/professional_repository.dart`, `professional/lib/features/dashboard/dashboard_screen.dart` | DONE (pro + admin; patient Stage 3) |
+| ADD-10 | Offline banner + Firestore cache | Keep (default) | all | `admin/src/components/States.tsx`, `shared/homigo_core/lib/widgets/homigo_states.dart`, `professional/lib/main.dart` | DONE (pro + admin; patient Stage 3) |
+| ADD-11 | Public-profile preview for professionals | Keep (default) | professional | `professional/lib/features/profile/public_preview_sheet.dart`, `professional/lib/features/profile/profile_screen.dart` | DONE (Flutter/APK CI-pending) |
+| ADD-12 | Real Add-to-Calendar | Keep (default) | patient, Kotlin | `shared/homigo_core/lib/services/native_bridge.dart`, `professional/android/app/src/main/kotlin/pk/homigocare/professional/MainActivity.kt` | WIP (MethodChannel bridge + handler ready; patient booking wiring Stage 3) |
+| ADD-13 | FCM push notifications via Vercel (optional, last) | Keep (last) | all | `professional/lib/core/services/fcm_service.dart`, `professional/lib/features/notifications/notifications_screen.dart` | DONE (pro app; patient Stage 3) |
 | ADD-14 | Coming Soon tiles (Lab, Pharmacy, Equipment, Hospital Support) | Keep (default) | patient | — | TODO |
-| ADD-15 | "Accepting bookings" pause toggle | Keep (default) | professional | — | TODO |
-| ADD-16 | Accessibility pass: TalkBack, 48dp targets, 1.3x font scale, contrast | Keep (default) | all | `admin/src/components/*` (semantic labels & contrast); mobile Stage 2/3 | WIP |
+| ADD-15 | "Accepting bookings" pause toggle | Keep (default) | professional | `professional/lib/features/dashboard/dashboard_screen.dart`, `professional/lib/core/services/professional_repository.dart` | DONE (Flutter/APK CI-pending) |
+| ADD-16 | Accessibility pass: TalkBack, 48dp targets, 1.3x font scale, contrast | Keep (default) | all | `shared/homigo_core/lib/widgets/*`, `shared/homigo_core/lib/design/*`, `professional/lib/*` | DONE (pro + shared; patient Stage 3) |
 | ADD-17 | Admin CSV export of appointments | Keep (default) | admin | `admin/src/pages/AppointmentsPage.tsx`, `admin/src/lib/helpers.ts` | VERIFIED |
 
 ## QA & Release

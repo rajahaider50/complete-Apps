@@ -46,3 +46,13 @@ Every decision, sensible default (Rule R7), or free-tier trade-off (Rule R5) is 
 - **Reason:** Vercel Hobby plan caps serverless functions per deployment; using one catch-all TypeScript router stays well under Hobby function limits while routing cleanly to `/api/health`, `/api/bootstrap`, `/api/auth/otp-*`, `/api/upload/sign`, `/api/notify`, and `/api/admin/*`.
 - **How to change:** Split routes into individual `admin/api/*.ts` files only if upgrading beyond Vercel Hobby limits.
 
+## DEC-008: `ContinuousRectangleBorder` for Flutter `>=3.24` Squircle Compatibility
+- **Decision:** Used Flutter's built-in `ContinuousRectangleBorder` in `HomigoSpacing` and `HomigoCard` instead of `RoundedSuperellipseBorder` (which requires Flutter `3.32+`).
+- **Reason:** Both `shared/homigo_core` and `professional` declare `flutter: ">=3.24.0"` to compile reliably across both older stable toolchains and latest Flutter releases without SDK mismatch, while keeping the exact continuous squircle corner aesthetic (§7.3).
+- **How to change:** Swap `ContinuousRectangleBorder` back to `RoundedSuperellipseBorder` if the minimum Flutter SDK constraint is raised to `>=3.32.0`.
+
+## DEC-009: 2-Tab Unapproved Navigation Shell & `LockedFeatureScreen` Guard
+- **Decision:** Configured `go_router` `ShellRoute` in `professional/lib/core/router/app_router.dart` so unapproved (`DRAFT`/`PENDING`/`REJECTED`/`SUSPENDED`) accounts display a 2-tab `HomigoGlassBottomNav` (`Status`, `Profile`), while `APPROVED` accounts display 4 tabs (`Dashboard`, `Appointments`, `Availability`, `Profile`). Direct routes to `/appointments` or `/availability` when unapproved render `LockedFeatureScreen`.
+- **Reason:** Matches §9 Professional navigation rules and prevents accidental schedule/booking actions before Admin approval while giving clear feedback if deep-linked.
+- **How to change:** Adjust `_ProfessionalShell` and `_ApprovedGate` in `professional/lib/core/router/app_router.dart`.
+

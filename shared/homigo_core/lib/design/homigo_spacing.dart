@@ -23,12 +23,12 @@ abstract final class HomigoSpacing {
   static const double radiusSheetTop = 28;
   static const double radiusDialog = 24;
 
-  static RoundedSuperellipseBorder cardShape() => RoundedSuperellipseBorder(
+  static ContinuousRectangleBorder cardShape() => ContinuousRectangleBorder(
         borderRadius: BorderRadius.circular(radiusCard),
         side: const BorderSide(color: Color(0xFFE3ECEE), width: 1),
       );
 
-  static RoundedSuperellipseBorder pillShape() => RoundedSuperellipseBorder(
+  static ContinuousRectangleBorder pillShape() => ContinuousRectangleBorder(
         borderRadius: BorderRadius.circular(radiusButtonPill),
       );
 
