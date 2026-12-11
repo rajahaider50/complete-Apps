@@ -192,13 +192,13 @@ class _RegistrationWizardScreenState
     }
 
     try {
-      final FilePickerResult? result = await FilePicker.platform.pickFiles(
+      final List<PlatformFile> files = await FilePicker.pickFiles(
         type: FileType.custom,
         allowedExtensions: <String>['jpg', 'jpeg', 'png', 'pdf'],
       );
-      if (result == null || result.files.isEmpty) return;
+      if (files.isEmpty) return;
 
-      final PlatformFile picked = result.files.first;
+      final PlatformFile picked = files.first;
       if (picked.path == null) return;
 
       setState(() {
