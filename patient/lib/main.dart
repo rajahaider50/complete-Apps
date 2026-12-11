@@ -30,7 +30,7 @@ Future<void> main() async {
   String? firebaseInitError;
   try {
     await Firebase.initializeApp();
-    FirebaseFirestore.instance.settings = const Settings(
+    resolvePatientFirestore().settings = const Settings(
       persistenceEnabled: true,
     );
     await FcmService.initOptional();

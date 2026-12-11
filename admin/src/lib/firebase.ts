@@ -58,17 +58,22 @@ export function getClientDb(): Firestore | null {
   const app = getFirebaseApp();
   if (!app) return null;
   if (!dbInstance) {
+    const databaseId = import.meta.env.VITE_FIREBASE_DATABASE_ID?.trim() || undefined;
     try {
-      dbInstance = initializeFirestore(app, {
-        localCache: persistentLocalCache(),
-      });
+      dbInstance = initializeFirestore(
+        app,
+        { localCache: persistentLocalCache() },
+        databaseId,
+      );
     } catch {
       try {
-        dbInstance = initializeFirestore(app, {
-          localCache: memoryLocalCache(),
-        });
+        dbInstance = initializeFirestore(
+          app,
+          { localCache: memoryLocalCache() },
+          databaseId,
+        );
       } catch {
-        dbInstance = getFirestore(app);
+        dbInstance = databaseId ? getFirestore(app, databaseId) : getFirestore(app);
       }
     }
   }

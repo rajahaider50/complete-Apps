@@ -46,6 +46,10 @@ export function getAdminAuth(): Auth {
 }
 
 export function getAdminDb(): Firestore {
+  const databaseId = process.env.FIREBASE_DATABASE_ID?.trim();
+  if (databaseId) {
+    return getFirestore(getFirebaseAdminApp(), databaseId);
+  }
   return getFirestore(getFirebaseAdminApp());
 }
 

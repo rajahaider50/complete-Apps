@@ -110,12 +110,17 @@ export async function runBootstrap(
       disabled: false,
     });
   } catch {
-    const created = await auth.createUser({
-      email: adminEmail,
-      password: adminPassword,
-      displayName: 'HOMIGO Admin',
-    });
-    adminUid = created.uid;
+    try {
+      const created = await auth.createUser({
+        email: adminEmail,
+        password: adminPassword,
+        displayName: 'HOMIGO Admin',
+      });
+      adminUid = created.uid;
+    } catch {
+      const existing = await auth.getUserByEmail(adminEmail);
+      adminUid = existing.uid;
+    }
   }
 
   await auth.setCustomUserClaims(adminUid, { role: 'admin' });

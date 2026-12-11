@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_database/firebase_database.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:homigo_core/homigo_core.dart';
@@ -49,10 +50,18 @@ final Provider<HomigoApiClient> apiClientProvider =
   return HomigoApiClient(baseUrl: AppConfig.apiBaseUrl);
 });
 
+FirebaseFirestore resolveProFirestore() {
+  final String dbId = AppConfig.firestoreDatabaseId.trim();
+  if (dbId.isEmpty || dbId == '(default)') {
+    return FirebaseFirestore.instance;
+  }
+  return FirebaseFirestore.instanceFor(app: Firebase.app(), databaseId: dbId);
+}
+
 final Provider<ProfessionalRepository> professionalRepositoryProvider =
     Provider<ProfessionalRepository>((Ref ref) {
   return ProfessionalRepository(
-    firestore: FirebaseFirestore.instance,
+    firestore: resolveProFirestore(),
     auth: FirebaseAuth.instance,
     rtdb: FirebaseDatabase.instance,
     apiClient: ref.watch(apiClientProvider),

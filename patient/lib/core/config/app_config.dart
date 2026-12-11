@@ -9,4 +9,10 @@ abstract final class AppConfig {
     'HOMIGO_CLOUDINARY_CLOUD_NAME',
     defaultValue: '',
   );
+
+  static const String firestoreDatabaseId = String.fromEnvironment(
+    'HOMIGO_FIRESTORE_DATABASE_ID',
+    defaultValue:
+        'ai-studio-android-homigoca-24b3df66-dda1-4227-8dd0-2416c1259fb7',
+  );
 }
