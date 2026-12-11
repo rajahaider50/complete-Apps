@@ -30,6 +30,14 @@ jobs:
           channel: stable
           cache: true
 
+      - name: Set up Gradle 9.3.1
+        run: |
+          curl -fsSL https://services.gradle.org/distributions/gradle-9.3.1-bin.zip -o /tmp/gradle.zip
+          sudo mkdir -p /opt/gradle
+          sudo unzip -q -o /tmp/gradle.zip -d /opt/gradle
+          echo /opt/gradle/gradle-9.3.1/bin >> "$GITHUB_PATH"
+          /opt/gradle/gradle-9.3.1/bin/gradle --version
+
       - name: Create Professional Firebase config
         run: |
           cat > professional/android/app/google-services.json <<'JSON'
@@ -83,6 +91,14 @@ jobs:
         with:
           channel: stable
           cache: true
+
+      - name: Set up Gradle 9.3.1
+        run: |
+          curl -fsSL https://services.gradle.org/distributions/gradle-9.3.1-bin.zip -o /tmp/gradle.zip
+          sudo mkdir -p /opt/gradle
+          sudo unzip -q -o /tmp/gradle.zip -d /opt/gradle
+          echo /opt/gradle/gradle-9.3.1/bin >> "$GITHUB_PATH"
+          /opt/gradle/gradle-9.3.1/bin/gradle --version
 
       - name: Create Patient Firebase config
         run: |
