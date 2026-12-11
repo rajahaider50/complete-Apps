@@ -31,10 +31,17 @@ jobs:
           channel: stable
           cache: true
 
-      - name: Decode google-services.json if secret exists
+      - name: Decode Professional google-services.json from repository secret
         if: ${{ secrets.PROFESSIONAL_GOOGLE_SERVICES_JSON_B64 != '' }}
         run: |
           echo "${{ secrets.PROFESSIONAL_GOOGLE_SERVICES_JSON_B64 }}" | base64 --decode > professional/android/app/google-services.json
+
+      - name: Create Professional Firebase config fallback
+        if: ${{ secrets.PROFESSIONAL_GOOGLE_SERVICES_JSON_B64 == '' }}
+        run: |
+          cat > professional/android/app/google-services.json <<'JSON'
+          {"project_info":{"project_number":"189309002462","project_id":"gen-lang-client-0790075532","storage_bucket":"gen-lang-client-0790075532.firebasestorage.app"},"client":[{"client_info":{"mobilesdk_app_id":"1:189309002462:android:f6749f7a5c920bb173d84f","android_client_info":{"package_name":"pk.homigocare.professional"}},"oauth_client":[{"client_id":"189309002462-7855ponn4aovmso4up6lhju9n12afgsn.apps.googleusercontent.com","client_type":3}],"api_key":[{"current_key":"AIzaSyAFzmw82sHo66LW3GLSf8slUgLV1DtCxZ4"}],"services":{"appinvite_service":{"other_platform_oauth_client":[{"client_id":"189309002462-7855ponn4aovmso4up6lhju9n12afgsn.apps.googleusercontent.com","client_type":3}]}}}],"configuration_version":"1"}
+          JSON
 
       - name: Shared core pub get & gen-l10n
         working-directory: shared/homigo_core
@@ -85,10 +92,17 @@ jobs:
           channel: stable
           cache: true
 
-      - name: Decode google-services.json if secret exists
+      - name: Decode Patient google-services.json from repository secret
         if: ${{ secrets.PATIENT_GOOGLE_SERVICES_JSON_B64 != '' }}
         run: |
           echo "${{ secrets.PATIENT_GOOGLE_SERVICES_JSON_B64 }}" | base64 --decode > patient/android/app/google-services.json
+
+      - name: Create Patient Firebase config fallback
+        if: ${{ secrets.PATIENT_GOOGLE_SERVICES_JSON_B64 == '' }}
+        run: |
+          cat > patient/android/app/google-services.json <<'JSON'
+          {"project_info":{"project_number":"189309002462","project_id":"gen-lang-client-0790075532","storage_bucket":"gen-lang-client-0790075532.firebasestorage.app"},"client":[{"client_info":{"mobilesdk_app_id":"1:189309002462:android:6d9bf5171c420e6773d84f","android_client_info":{"package_name":"pk.homigocare.patient"}},"oauth_client":[{"client_id":"189309002462-7855ponn4aovmso4up6lhju9n12afgsn.apps.googleusercontent.com","client_type":3}],"api_key":[{"current_key":"AIzaSyAFzmw82Ho66LW3GLSf8slUgLV1DtCxZ4"}],"services":{"appinvite_service":{"other_platform_oauth_client":[{"client_id":"189309002462-7855ponn4aovmso4up6lhju9n12afgsn.apps.googleusercontent.com","client_type":3}]}}}],"configuration_version":"1"}
+          JSON
 
       - name: Shared core pub get & gen-l10n
         working-directory: shared/homigo_core
