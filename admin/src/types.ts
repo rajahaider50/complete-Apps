@@ -245,6 +245,7 @@ export interface IntegrationsSettings {
   };
   whatsapp: {
     baseUrl: string;
+    requestMode?: 'message' | 'botkeep_otp';
     path: string;
     authHeader: string;
     senderNumber: string;

@@ -5,11 +5,11 @@ export interface WhatsAppResult {
   error?: string;
 }
 
+type WhatsAppRequestMode = 'message' | 'botkeep_otp';
+
 /**
- * Fixed interface (§4.4).
- * Until the owner supplies their private WhatsApp JS snippet (§17 Q1),
- * uses a safe mock adapter unless a real HTTP endpoint is configured in
- * settings/integrations or WHATSAPP_BASE_URL.
+ * Supports both the original generic message adapter and the Bot-Keep OTP
+ * endpoint. Bot-Keep accepts only { number } and authenticates with x-api-key.
  */
 export async function sendWhatsAppMessage(
   toE164: string,
@@ -26,12 +26,20 @@ export async function sendWhatsAppMessage(
       baseUrl?: string;
       path?: string;
       authHeader?: string;
+      requestMode?: WhatsAppRequestMode;
     };
     const waSecret = (secSnap.data() ?? {}) as { token?: string };
 
     const baseUrl = (waConfig.baseUrl || process.env.WHATSAPP_BASE_URL || '').trim();
-    const path = (waConfig.path || '/send-message').trim();
-    const authHeader = (waConfig.authHeader || 'Authorization').trim();
+    const requestMode = waConfig.requestMode || (
+      baseUrl.includes('whatsapp-otp.bot-keep.xyz') ? 'botkeep_otp' : 'message'
+    );
+    const path = (waConfig.path || (
+      requestMode === 'botkeep_otp' ? '/api/v1/send-otp' : '/send-message'
+    )).trim();
+    const authHeader = (waConfig.authHeader || (
+      requestMode === 'botkeep_otp' ? 'x-api-key' : 'Authorization'
+    )).trim();
     const token = (waSecret.token || process.env.WHATSAPP_TOKEN || '').trim();
 
     // Mock adapter when no real private server URL is configured
@@ -51,15 +59,19 @@ export async function sendWhatsAppMessage(
           : token;
     }
 
+    const requestBody = requestMode === 'botkeep_otp'
+      ? { number: toE164.replace(/^\+/, '') }
+      : {
+          to: toE164,
+          phone: toE164,
+          message: text,
+          text,
+        };
+
     const response = await fetch(targetUrl, {
       method: 'POST',
       headers,
-      body: JSON.stringify({
-        to: toE164,
-        phone: toE164,
-        message: text,
-        text,
-      }),
+      body: JSON.stringify(requestBody),
       signal: AbortSignal.timeout(8000),
     });
 

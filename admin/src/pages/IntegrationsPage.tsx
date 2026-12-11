@@ -64,6 +64,7 @@ export function IntegrationsPage() {
   const [testEmailAddr, setTestEmailAddr] = useState('');
 
   const [waBaseUrl, setWaBaseUrl] = useState('');
+  const [waRequestMode, setWaRequestMode] = useState<'message' | 'botkeep_otp'>('message');
   const [waPath, setWaPath] = useState('/send-message');
   const [waAuthHeader, setWaAuthHeader] = useState('Authorization');
   const [waSender, setWaSender] = useState('+923000000000');
@@ -113,6 +114,7 @@ export function IntegrationsPage() {
         setEjsDailyCap(d.emailjs?.dailyCap ?? 20);
         setEjsHasPrivateKey(Boolean(d.emailjs?.hasPrivateKey));
         setWaBaseUrl(d.whatsapp?.baseUrl || '');
+        setWaRequestMode(d.whatsapp?.requestMode || 'message');
         setWaPath(d.whatsapp?.path || '/send-message');
         setWaAuthHeader(d.whatsapp?.authHeader || 'Authorization');
         setWaSender(d.whatsapp?.senderNumber || '+923000000000');
@@ -180,6 +182,7 @@ export function IntegrationsPage() {
           },
           whatsapp: {
             baseUrl: waBaseUrl.trim(),
+            requestMode: waRequestMode,
             path: waPath.trim() || '/send-message',
             authHeader: waAuthHeader.trim() || 'Authorization',
             senderNumber: waSender.trim(),
@@ -476,6 +479,25 @@ export function IntegrationsPage() {
                   placeholder="Base URL"
                   className="h-10 rounded-input border border-line px-3 text-sm"
                 />
+                <select
+                  value={waRequestMode}
+                  onChange={(e) => {
+                    const mode = e.target.value as 'message' | 'botkeep_otp';
+                    setWaRequestMode(mode);
+                    if (mode === 'botkeep_otp') {
+                      setWaBaseUrl('https://whatsapp-otp.bot-keep.xyz');
+                      setWaPath('/api/v1/send-otp');
+                      setWaAuthHeader('x-api-key');
+                    } else {
+                      setWaPath('/send-message');
+                      setWaAuthHeader('Authorization');
+                    }
+                  }}
+                  className="h-10 rounded-input border border-line px-3 text-sm"
+                >
+                  <option value="message">Generic message endpoint</option>
+                  <option value="botkeep_otp">Bot-Keep OTP API</option>
+                </select>
                 <input
                   type="text"
                   value={waPath}
@@ -505,6 +527,11 @@ export function IntegrationsPage() {
                 placeholder="Message template with {{code}}"
                 className="h-10 w-full rounded-input border border-line px-3 text-sm"
               />
+              {waRequestMode === 'botkeep_otp' ? (
+                <p className="text-xs text-warning">
+                  Bot-Keep accepts only <code>{'{ number }'}</code> and sends its own OTP. Its verification response or endpoint is still required before turning off Demo Mode.
+                </p>
+              ) : null}
               <div>
                 <label className="mb-1 block text-xs font-semibold text-ink">
                   WhatsApp Token (write-only){' '}

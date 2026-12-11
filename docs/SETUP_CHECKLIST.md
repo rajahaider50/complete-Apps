@@ -110,7 +110,14 @@ This checklist lists every manual click required in external dashboards (Firebas
 
 ---
 
-## 6. WhatsApp Private Server (Optional Until Live OTP)
+## 6. WhatsApp Bot-Keep OTP API (Send Endpoint Configured; Verification Contract Required)
 
-- Keep your private WhatsApp server running and reachable over HTTPS for Stage 1 live OTP testing.
-- Paste your server snippet answers (Section 17 Question 1) in chat before or during Stage 1 so `admin/api/_lib/whatsapp.ts` wraps your exact endpoint. Until then, **Demo Mode** (`OTP 123456`) works end-to-end without calling WhatsApp.
+In **Admin -> Integrations & Setup Wizard -> WhatsApp OTP Server**, choose **Bot-Keep OTP API**. The panel fills the following non-secret settings:
+
+- Base URL: `https://whatsapp-otp.bot-keep.xyz`
+- Request path: `/api/v1/send-otp`
+- Auth header: `x-api-key`
+- Request body: `{ "number": "923495031007" }` (the leading `+` is removed)
+- WhatsApp Token: paste the provider API key into the write-only token field; never commit it to Git or place it in a mobile app.
+
+The supplied provider contract documents only sending an OTP. It does not document whether the response returns the generated code or provide a verification endpoint. The current app generates and hashes its own OTP before verification, so **do not turn off Demo Mode yet**: sending the provider OTP while verifying a different local OTP would make sign-in fail. To complete live OTP, obtain one of the following from the provider: (a) a verification endpoint and its request/response contract, or (b) support for submitting a caller-provided OTP code. Until then, **Demo Mode** (`OTP 123456`) remains the safe end-to-end path.
