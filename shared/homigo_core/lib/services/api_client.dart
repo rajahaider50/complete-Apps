@@ -28,7 +28,11 @@ class OtpSendResult {
   final bool demo;
   final String? hint;
   final int expiresInSec;
+
+  bool get demoMode => demo;
 }
+
+typedef OtpSendResponse = OtpSendResult;
 
 class OtpVerifyResult {
   const OtpVerifyResult({
@@ -45,6 +49,8 @@ class OtpVerifyResult {
   final bool isNewUser;
   final String status;
 }
+
+typedef OtpVerifyResponse = OtpVerifyResult;
 
 class SignedUploadParams {
   const SignedUploadParams({
@@ -126,13 +132,15 @@ class HomigoApiClient {
 
   Future<SignedUploadParams> signUpload({
     required String idToken,
-    required String purpose, // 'photo' | 'avatar' | 'doc'
+    String? purpose, // 'photo' | 'avatar' | 'doc'
+    String? kind, // legacy alias for purpose
     String? docType, // 'CNIC' | 'LICENSE' | 'DEGREE'
   }) async {
+    final String uploadPurpose = purpose ?? kind ?? 'photo';
     final Map<String, dynamic> json = await _postJson(
       '/upload/sign',
       <String, dynamic>{
-        'purpose': purpose,
+        'purpose': uploadPurpose,
         if (docType != null) 'docType': docType,
       },
       idToken: idToken,
@@ -190,15 +198,27 @@ class HomigoApiClient {
     );
   }
 
+  /// Legacy alias retained for older app call sites.
+  Future<CloudinaryUploadResult> uploadFileToCloudinary({
+    required File file,
+    required String cloudName,
+    required SignedUploadParams signed,
+  }) => uploadToCloudinary(file: file, params: signed);
+
   /// Triggers server-side EmailJS + WhatsApp notification (`POST /api/notify`).
   Future<void> notifyEvent({
     required String idToken,
-    required String event,
-    required String refId,
+    String? event,
+    String? refId,
+    String? type, // legacy alias for event
+    String? appointmentId, // legacy alias for refId
+    String? toUid, // accepted for legacy callers; server resolves recipients
   }) async {
+    final String resolvedEvent = event ?? type ?? 'UNKNOWN';
+    final String resolvedRefId = refId ?? appointmentId ?? '';
     await _postJson(
       '/notify',
-      <String, dynamic>{'event': event, 'refId': refId},
+      <String, dynamic>{'event': resolvedEvent, 'refId': resolvedRefId},
       idToken: idToken,
     );
   }

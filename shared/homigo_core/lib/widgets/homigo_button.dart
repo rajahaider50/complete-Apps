@@ -123,12 +123,14 @@ class HomigoSecondaryButton extends StatelessWidget {
     required this.label,
     required this.onPressed,
     this.icon,
+    this.loading = false,
     this.fullWidth = true,
   });
 
   final String label;
   final VoidCallback? onPressed;
   final IconData? icon;
+  final bool loading;
   final bool fullWidth;
 
   @override
@@ -136,7 +138,7 @@ class HomigoSecondaryButton extends StatelessWidget {
     final Widget btn = ConstrainedBox(
       constraints: const BoxConstraints(minHeight: HomigoSpacing.buttonHeight),
       child: OutlinedButton(
-        onPressed: onPressed == null
+        onPressed: onPressed == null || loading
             ? null
             : () {
                 HapticFeedback.lightImpact();
@@ -149,7 +151,13 @@ class HomigoSecondaryButton extends StatelessWidget {
           shape: HomigoSpacing.pillShape(),
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
         ),
-        child: Row(
+        child: loading
+            ? const SizedBox(
+                width: 20,
+                height: 20,
+                child: CircularProgressIndicator(strokeWidth: 2),
+              )
+            : Row(
           mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[

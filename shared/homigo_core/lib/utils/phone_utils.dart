@@ -31,6 +31,16 @@ abstract final class PhoneUtils {
     return '${digits.substring(0, 4)}-${digits.substring(4)}';
   }
 
+  static String formatDisplay03xx(String raw) => toDisplay(raw);
+
+  static bool isDemoPhone(String raw, {List<String>? whitelist}) {
+    final String? normalized = normalizePkPhone(raw);
+    if (normalized == null) return false;
+    return (whitelist ?? const <String>[]).any(
+      (String phone) => normalizePkPhone(phone) == normalized,
+    );
+  }
+
   static bool isValidPkPhone(String raw) => normalizePkPhone(raw) != null;
 
   static String toDisplay(String phoneE164) {
