@@ -14,7 +14,6 @@ jobs:
   build-professional:
     name: Build Professional APK
     runs-on: ubuntu-latest
-    if: hashFiles('professional/pubspec.yaml') != ''
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -69,7 +68,6 @@ jobs:
   build-patient:
     name: Build Patient APK
     runs-on: ubuntu-latest
-    if: hashFiles('patient/pubspec.yaml') != ''
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
