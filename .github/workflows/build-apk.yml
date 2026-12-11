@@ -59,7 +59,7 @@ jobs:
       - name: Build Professional release APK
         working-directory: professional
         run: |
-          flutter build apk --release --dart-define=HOMIGO_API_BASE_URL=${{ vars.HOMIGO_API_BASE_URL }}
+          flutter build apk --release --dart-define=HOMIGO_API_BASE_URL=${{ vars.HOMIGO_API_BASE_URL || 'https://homigocare-complete-admin-rajahaider50.vercel.app/api' }}
           mkdir -p ../APK/professional
           cp build/app/outputs/flutter-apk/app-release.apk HomigoCare-Professional.apk
           cp build/app/outputs/flutter-apk/app-release.apk ../APK/professional/HomigoCare-Professional.apk
@@ -120,7 +120,7 @@ jobs:
       - name: Build Patient release APK
         working-directory: patient
         run: |
-          flutter build apk --release --dart-define=HOMIGO_API_BASE_URL=${{ vars.HOMIGO_API_BASE_URL }}
+          flutter build apk --release --dart-define=HOMIGO_API_BASE_URL=${{ vars.HOMIGO_API_BASE_URL || 'https://homigocare-complete-admin-rajahaider50.vercel.app/api' }}
           mkdir -p ../APK/patient
           cp build/app/outputs/flutter-apk/app-release.apk HomigoCare-Patient.apk
           cp build/app/outputs/flutter-apk/app-release.apk ../APK/patient/HomigoCare-Patient.apk
