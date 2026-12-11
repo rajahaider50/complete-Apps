@@ -1,0 +1,259 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && request.auth.token.role == 'admin';
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isPatient() {
+      return isSignedIn() && request.auth.token.role == 'patient';
+    }
+
+    function isPro() {
+      return isSignedIn() && request.auth.token.role == 'professional';
+    }
+
+    function slotLockId(profId, dateStr, slotStr) {
+      return profId + '_' + dateStr.replace('-', '') + '_' + slotStr.replace(':', '');
+    }
+
+    // Professionals collection
+    match /professionals/{uid} {
+      allow read: if isAdmin()
+        || isOwner(uid)
+        || (isSignedIn() && resource.data.status == 'APPROVED');
+
+      allow create: if isOwner(uid)
+        && isPro()
+        && request.resource.data.id == uid
+        && request.resource.data.status == 'PENDING'
+        && (!('avgRating' in request.resource.data) || request.resource.data.avgRating == 0)
+        && (!('totalRatings' in request.resource.data) || request.resource.data.totalRatings == 0);
+
+      allow update: if isAdmin() || (
+        isOwner(uid)
+        && isPro()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'fullName', 'email', 'gender', 'city', 'age', 'photoUrl', 'photoPublicId',
+          'professionType', 'specialty', 'licenseNo', 'experienceYears', 'workMode',
+          'feePKR', 'bio', 'availability', 'acceptingBookings', 'documents',
+          'searchName', 'updatedAt', 'status', 'statusHistory'
+        ])
+        && (
+          request.resource.data.status == resource.data.status
+          || (resource.data.status == 'REJECTED' && request.resource.data.status == 'PENDING')
+        )
+      );
+
+      allow delete: if isAdmin();
+    }
+
+    // Patients collection
+    match /patients/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+
+      allow create: if isOwner(uid)
+        && isPatient()
+        && request.resource.data.id == uid
+        && request.resource.data.status == 'ACTIVE';
+
+      allow update: if isAdmin() || (
+        isOwner(uid)
+        && isPatient()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'fullName', 'age', 'gender', 'city', 'medicalNotes', 'emergencyContact',
+          'avatarUrl', 'avatarStyle', 'languagePref', 'consents', 'updatedAt'
+        ])
+      );
+
+      allow delete: if isAdmin();
+
+      match /familyMembers/{memberId} {
+        allow read, write: if isOwner(uid) || isAdmin();
+      }
+    }
+
+    // Appointments collection (§6.2)
+    match /appointments/{id} {
+      allow read: if isAdmin()
+        || (isSignedIn() && (
+          resource.data.patientId == request.auth.uid
+          || resource.data.professionalId == request.auth.uid
+        ));
+
+      allow create: if isPatient()
+        && request.resource.data.id == id
+        && request.resource.data.patientId == request.auth.uid
+        && request.resource.data.status == 'PENDING'
+        && get(/databases/$(database)/documents/professionals/$(request.resource.data.professionalId)).data.status == 'APPROVED'
+        && get(/databases/$(database)/documents/professionals/$(request.resource.data.professionalId)).data.acceptingBookings == true
+        && existsAfter(/databases/$(database)/documents/slotLocks/$(
+          slotLockId(
+            request.resource.data.professionalId,
+            request.resource.data.date,
+            request.resource.data.slotTime
+          )
+        ));
+
+      allow update: if isAdmin() || (
+        isSignedIn()
+        && request.resource.data.id == resource.data.id
+        && request.resource.data.bookingId == resource.data.bookingId
+        && request.resource.data.patientId == resource.data.patientId
+        && request.resource.data.professionalId == resource.data.professionalId
+        && (
+          // Professional actions
+          (
+            isPro()
+            && resource.data.professionalId == request.auth.uid
+            && (
+              (resource.data.status == 'PENDING' && request.resource.data.status == 'CONFIRMED')
+              || (resource.data.status == 'PENDING' && request.resource.data.status == 'DECLINED'
+                  && request.resource.data.declineReason is string
+                  && request.resource.data.declineReason.size() > 0)
+              || ((resource.data.status == 'PENDING' || resource.data.status == 'CONFIRMED')
+                  && request.resource.data.status == 'CANCELLED'
+                  && request.resource.data.cancelReason is string
+                  && request.resource.data.cancelReason.size() > 0)
+              || (resource.data.status == 'CONFIRMED' && request.resource.data.status == 'COMPLETED')
+            )
+          )
+          // Patient actions: cancel, reschedule (PENDING|CONFIRMED -> PENDING), or attach rating
+          || (
+            isPatient()
+            && resource.data.patientId == request.auth.uid
+            && (
+              ((resource.data.status == 'PENDING' || resource.data.status == 'CONFIRMED')
+                && request.resource.data.status == 'CANCELLED')
+              || ((resource.data.status == 'PENDING' || resource.data.status == 'CONFIRMED')
+                && request.resource.data.status == 'PENDING'
+                && existsAfter(/databases/$(database)/documents/slotLocks/$(
+                  slotLockId(
+                    request.resource.data.professionalId,
+                    request.resource.data.date,
+                    request.resource.data.slotTime
+                  )
+                )))
+              || (resource.data.status == 'COMPLETED'
+                && request.resource.data.status == 'COMPLETED'
+                && !('rating' in resource.data && resource.data.rating != null)
+                && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['rating', 'updatedAt'])
+                && existsAfter(/databases/$(database)/documents/reviews/$(id)))
+            )
+          )
+        )
+      );
+
+      allow delete: if isAdmin();
+    }
+
+    // Slot locks (deterministic anti-double-booking)
+    match /slotLocks/{lockId} {
+      allow read: if isSignedIn();
+
+      allow create: if isPatient()
+        && !exists(/databases/$(database)/documents/slotLocks/$(lockId))
+        && request.resource.data.patientId == request.auth.uid
+        && request.resource.data.appointmentId is string
+        && existsAfter(/databases/$(database)/documents/appointments/$(request.resource.data.appointmentId));
+
+      allow update: if false;
+
+      allow delete: if isAdmin()
+        || (isSignedIn() && (
+          resource.data.patientId == request.auth.uid
+          || resource.data.professionalId == request.auth.uid
+        ));
+    }
+
+    // Reviews (one per completed appointment, immutable)
+    match /reviews/{appointmentId} {
+      allow read: if isSignedIn();
+
+      allow create: if isPatient()
+        && request.resource.data.id == appointmentId
+        && request.resource.data.appointmentId == appointmentId
+        && request.resource.data.patientId == request.auth.uid
+        && request.resource.data.stars is int
+        && request.resource.data.stars >= 1
+        && request.resource.data.stars <= 5
+        && !exists(/databases/$(database)/documents/reviews/$(appointmentId))
+        && get(/databases/$(database)/documents/appointments/$(appointmentId)).data.patientId == request.auth.uid
+        && get(/databases/$(database)/documents/appointments/$(appointmentId)).data.status == 'COMPLETED';
+
+      allow update, delete: if false;
+    }
+
+    // In-app notifications
+    match /notifications/{id} {
+      allow read: if isAdmin() || (isSignedIn() && resource.data.toUid == request.auth.uid);
+
+      allow create: if isAdmin()
+        || (isSignedIn() && request.resource.data.fromUid == request.auth.uid);
+
+      allow update: if isAdmin() || (
+        isSignedIn()
+        && resource.data.toUid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read'])
+      );
+
+      allow delete: if isAdmin();
+    }
+
+    // Admins
+    match /admins/{uid} {
+      allow read: if isAdmin() || isOwner(uid);
+      allow write: if isAdmin();
+    }
+
+    // Public-readable settings & config; writes admin-only
+    match /settings/{docId} {
+      allow read: if isAdmin() || (isSignedIn() && (docId == 'app' || docId == 'integrations'));
+      allow write: if isAdmin();
+    }
+
+    match /config/{docId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+
+    match /counters/{docId} {
+      allow read, write: if isAdmin();
+    }
+
+    // Server-only collections (Admin SDK bypasses rules)
+    match /secrets/{docId} {
+      allow read, write: if false;
+    }
+
+    match /otpSessions/{docId} {
+      allow read, write: if false;
+    }
+
+    match /rateLimits/{docId} {
+      allow read, write: if false;
+    }
+
+    // Append-only audit logs
+    match /auditLogs/{id} {
+      allow read: if isAdmin();
+      allow create: if isAdmin()
+        || (isSignedIn() && request.resource.data.actorUid == request.auth.uid);
+      allow update, delete: if false;
+    }
+
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

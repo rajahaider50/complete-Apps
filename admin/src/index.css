@@ -1,0 +1,47 @@
+@import './styles/tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: var(--hc-font-sans);
+    background-color: var(--hc-bg);
+    color: var(--hc-ink);
+  }
+
+  [dir='rtl'] body {
+    font-family: var(--hc-font-urdu-compact);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.hc-glass {
+  background: var(--hc-glass-bg);
+  backdrop-filter: blur(var(--hc-glass-blur));
+  -webkit-backdrop-filter: blur(var(--hc-glass-blur));
+}
+
+@keyframes hc-pulse-soft {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(217, 119, 6, 0);
+  }
+}
+
+.hc-amber-pulse {
+  animation: hc-pulse-soft 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hc-amber-pulse {
+    animation: none;
+  }
+}

@@ -1,0 +1,82 @@
+/**
+ * HOMIGO CARE — Shared Design System Tokens (CSS Variables)
+ * Source of truth: Master Build Prompt §7 (derived from the official logo).
+ * Light mode only. Must stay 1:1 with shared/homigo_core/lib/design/.
+ */
+
+:root {
+  /* Brand & Accent Colours (§7.1) */
+  --hc-primary: #0d5c6a;
+  --hc-primary-pressed: #0a4955;
+  --hc-aqua: #26b3bd;
+  --hc-teal-tint: #e8f6f7;
+  --hc-accent: #f97e4e;
+  --hc-accent-tint: #fff1ea;
+  --hc-on-accent: #2b1100;
+  --hc-star: #f5b73b;
+
+  /* Hero Gradient (§7.1) */
+  --hc-hero-gradient-end: #0f7e8c;
+  --hc-hero-gradient: linear-gradient(135deg, #0d5c6a 0%, #0f7e8c 100%);
+
+  /* Neutrals (§7.1) */
+  --hc-bg: #f6fafb;
+  --hc-surface: #ffffff;
+  --hc-ink: #0f1f24;
+  --hc-slate: #55666c;
+  --hc-line: #e3ecee;
+
+  /* Semantic Status Colours (§7.1) */
+  --hc-success: #16a34a;
+  --hc-success-tint: #e7f6ec;
+  --hc-warning: #d97706;
+  --hc-warning-tint: #fef3c7;
+  --hc-error: #dc2626;
+  --hc-error-tint: #fdecec;
+
+  /* Typography (§7.2) */
+  --hc-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --hc-font-urdu-display: 'Noto Nastaliq Urdu', serif;
+  --hc-font-urdu-compact: 'Noto Naskh Arabic', serif;
+
+  /* Spacing & Grid (§7.3) */
+  --hc-grid: 8px;
+  --hc-screen-gutter: 20px;
+  --hc-card-padding: 16px;
+  --hc-section-gap: 24px;
+  --hc-admin-sidebar-width: 260px;
+  --hc-admin-topbar-height: 72px;
+  --hc-admin-content-padding: 32px;
+
+  /* Border Radii (§7.3) */
+  --hc-radius-card: 16px;
+  --hc-radius-input: 16px;
+  --hc-radius-button-pill: 999px;
+  --hc-radius-chip: 999px;
+  --hc-radius-sheet: 28px;
+  --hc-radius-dialog: 24px;
+  --hc-radius-avatar: 9999px;
+
+  /* Brand-tinted Elevations (§7.3) */
+  --hc-shadow-sm: 0 1px 2px rgba(13, 92, 106, 0.06);
+  --hc-shadow-md: 0 8px 24px rgba(13, 92, 106, 0.08);
+  --hc-glass-bg: rgba(255, 255, 255, 0.78);
+  --hc-glass-blur: 20px;
+
+  /* Motion Durations & Curves (§7.6) */
+  --hc-duration-fast: 120ms;
+  --hc-duration-base: 220ms;
+  --hc-duration-slow: 380ms;
+  --hc-duration-countup: 600ms;
+  --hc-ease-enter: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --hc-ease-exit: cubic-bezier(0.55, 0.055, 0.675, 0.19);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --hc-duration-fast: 1ms;
+    --hc-duration-base: 1ms;
+    --hc-duration-slow: 1ms;
+    --hc-duration-countup: 1ms;
+  }
+}

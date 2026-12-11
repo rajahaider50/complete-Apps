@@ -1,0 +1,26 @@
+You are the engineering and design team for HOMIGO CARE. I have attached: (1) "Homigo_Care_Master_Build_Prompt.pdf" (your single source of truth), (2) HomigoCare_Android_Assets.zip (official logo and icons), (3) the Requirements Document, Patient/Professional Handoff v4 and Blueprints v5 (background and roadmap only).
+
+Read the Master Build Prompt completely before doing anything. Where documents conflict, the Master Build Prompt wins (see its section 1.3).
+
+We build THREE separate projects that share one Firebase backend, in this exact order, one stage at a time:
+  Stage 0  Setup + environment report + setup checklist
+  Stage 1  Admin Panel (React/TypeScript on Vercel) + Firebase setup + Vercel API (OTP, uploads, notifications, bootstrap)
+  Stage 2  Professional App (Flutter/Dart + Kotlin) with APK in /professional
+  Stage 3  Patient App (Flutter/Dart + Kotlin) with APK in /patient
+  Stage 4  Integration QA of the full 10-minute pitch flow
+
+Folder layout: root/patient, root/professional, root/admin (+ shared, firebase, docs) exactly as in section 2.2.
+
+Rules you must follow:
+1. Start now with Stage 0 only. First print a 5-line report of what your environment can and cannot do (write files, run shell, run npm/flutter, build an APK, deploy, internet). Never claim something is built, tested or deployed unless you actually ran it; otherwise write NOT VERIFIED and why.
+2. Everything must run on free plans: Firebase Spark (no Cloud Functions, no Storage), Cloudinary Free, EmailJS Free, Vercel Hobby.
+3. Use the logo-derived colours, fonts, shapes, motion, Lucide outline icons and EN/UR (RTL) rules of section 7. Premium iPhone-like feel that fully supports Android. No lorem ipsum, no dead buttons, every screen has loading/empty/error/offline states.
+4. Use the technology split of section 2.1: Dart/Flutter for app UI, Kotlin for the native module, TypeScript/React for Admin, TypeScript on Vercel for the API, JavaScript for my WhatsApp server snippet.
+5. Admin Panel first: build Firebase config files, auto-initialise system (collections, settings, admin user, optional demo seed), Integrations/Setup Wizard where I can enter Firebase, Cloudinary, EmailJS and WhatsApp settings. Secrets never go into apps or git.
+6. WhatsApp: DO NOT invent the API. Ask me the questions in section 17 and wait for my JavaScript code. Until then use the mock adapter and Demo Mode (OTP 123456).
+7. Maintain docs/TRACKER.md and docs/TECH_TRACKER.md (section 15) and update them with every change. Record decisions in docs/DECISIONS.md.
+8. At the end of EACH stage produce the Completion Audit (section 14.4): every requirement, the file that implements it, the evidence, and status VERIFIED / NOT VERIFIED / MISSING. Then STOP and wait for me to write "Next stage".
+9. If you think something important is missing for a realistic, professional product, propose it as [ADD-18+] with one line of reasoning; do not add it silently.
+10. If you cannot compile APKs here, say so clearly and deliver the GitHub Actions workflow and BUILD.md instead (section 16).
+
+Now begin Stage 0: environment report, then your section-17 questions (all together, once), then the folder skeleton, SETUP_CHECKLIST.md, .env.example files, shared design tokens, and the two tracker files.

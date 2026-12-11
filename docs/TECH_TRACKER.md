@@ -1,0 +1,29 @@
+# HOMIGO CARE — Technology Tracker
+
+Stage 1 versions below are copied directly from `admin/package-lock.json` and `firebase/package-lock.json`. Mobile (`patient`, `professional`, `shared`) versions remain `TBD` until Stages 2–3.
+
+| Technology | Version used | Project(s) | Purpose | Config location | Free-tier limit watched | Verified (Y/N + how) |
+|---|---|---|---|---|---|---|
+| Flutter | TBD (CI stable, Flutter >=3.24) | `patient`, `professional`, `shared` | Mobile UI, animations, navigation, i18n/RTL | `.github/workflows/build-apk.yml`, `pubspec.yaml` | Open-source | N — Flutter SDK not installed in this container; verified via GitHub Actions in Stage 2/3 |
+| Dart | TBD (`>=3.5.0 <4.0.0`) | `patient`, `professional`, `shared` | App logic, models, shared package | `shared/homigo_core/pubspec.yaml` | Open-source | N — Dart SDK not installed in this container |
+| Riverpod | TBD (`flutter_riverpod`) | `patient`, `professional` | Reactive state management | `patient/pubspec.yaml`, `professional/pubspec.yaml` | Open-source | N — Stage 2/3 |
+| go_router | TBD (`go_router`) | `patient`, `professional` | Declarative routing & guards | `patient/pubspec.yaml`, `professional/pubspec.yaml` | Open-source | N — Stage 2/3 |
+| Firebase Client SDK (`firebase`) | `11.10.0` | `admin`, `firebase/rules-tests` | Web Auth, Firestore offline cache, RTDB client | `admin/package.json`, `admin/src/lib/firebase.ts` | Spark: unlimited Auth custom tokens | Y — Verified against Auth/Firestore/RTDB Emulators (`emulator-flow.e2e.test.ts`) + `tsc`/`vite build` |
+| Firebase Admin SDK (`firebase-admin`) | `13.10.0` | `admin/api` | Custom tokens, Auth admin actions, Firestore/RTDB bootstrap | `admin/package.json`, `admin/api/_lib/firebaseAdmin.ts` | Spark: runs inside Vercel API | Y — Verified in `emulator-flow.e2e.test.ts` (bootstrap, custom token, approve pro) |
+| Cloud Firestore + Rules Unit Testing | `@firebase/rules-unit-testing@4.0.1` | `all` | Primary database, indexes, security rules | `firebase/firestore.rules`, `firebase/firestore.indexes.json` | Spark: 50k reads, 20k writes, 20k deletes/day; list limit 100 | Y — 4/4 rules suites passed via `firebase emulators:exec` (`rules.test.mjs`) |
+| Firebase Realtime Database | Rules v1 (`database.rules.json`) | `all` | Online presence & live activity feed (last 50) | `firebase/database.rules.json` | Spark: 100 simultaneous connections, 1 GB stored | Y — Emulator loaded RTDB rules + tested `/presence` & `/liveActivity` seeding |
+| Cloudinary | REST signed upload (`SHA-1`) | `all` | Photos, UI imagery, private authenticated docs | `admin/api/_lib/cloudinary.ts` | Free: 25 credits/month; compress <=500 KB, `f_auto,q_auto` | N (live ping) — signature math unit-verified; live Cloudinary ping awaits owner credentials |
+| EmailJS | REST v1.0 | `admin/api` | Transactional emails (1 generic template + daily cap) | `admin/api/_lib/emailjs.ts` | Free: 200 emails/month, limited templates; daily cap in `rateLimits` | N (live send) — code & build verified; live EmailJS send awaits owner credentials |
+| WhatsApp server | Owner's JS snippet (`mock` active) | `admin/api` | OTP delivery + optional booking notices | `admin/api/_lib/whatsapp.ts` | Owner-hosted; Demo Mode fallback (`123456`) | N (live send) — mock adapter verified in `emulator-flow.e2e.test.ts`; awaiting §17 Q1 JS snippet |
+| Vercel | Hobby / `@vercel/node` routes | `admin`, `admin/api` | Static SPA hosting (`/admin/*`) + catch-all API (`/api/*`) | `admin/vercel.json`, `admin/.env.example` | Hobby: 10s function duration, non-commercial | N (live deploy) — `vercel.json` rewrites configured; awaiting owner Vercel deploy |
+| Kotlin / WorkManager | JVM 11 / Android SDK 36 | `patient/android`, `professional/android` | `HomigoNative` MethodChannel | `android/app/src/main/kotlin/` | Built-in Android APIs | N — Stage 2/3 |
+| React (`react`, `react-dom`) | `18.3.1` | `admin` | Admin SPA UI | `admin/package.json`, `admin/src/` | Open-source | Y — `tsc --noEmit`, `eslint .`, `vite build` clean |
+| TypeScript | `5.9.3` (`strict: true`) | `admin`, `admin/api` | Type-safe web & serverless code | `admin/tsconfig.json`, `admin/tsconfig.api.json` | Open-source | Y — `tsc --noEmit` & `tsc -p tsconfig.api.json --noEmit` passed (0 errors) |
+| Vite | `5.4.21` | `admin` | Web bundler (`base: '/admin/'`) | `admin/vite.config.ts` | Open-source | Y — `npm run build` produced clean production bundle |
+| Tailwind CSS | `3.4.19` (PostCSS, no CDN) | `admin` | Utility styling mapped to `tokens.css` | `admin/tailwind.config.js`, `admin/postcss.config.js` | Open-source | Y — PostCSS bundled cleanly; grep confirmed 0 `cdn.tailwindcss.com` |
+| Recharts | `2.15.4` | `admin` | Dashboard bar & donut charts | `admin/src/pages/DashboardPage.tsx` | Open-source | Y — Typechecked & bundled via `vite build` |
+| TanStack Table | `8.21.3` | `admin` | Searchable, sortable, paginated admin tables | `admin/src/components/DataTable.tsx` | Open-source | Y — Typechecked & bundled via `vite build` |
+| Lucide Icons | `0.468.0` (`lucide-react`) | `all` | Single outline icon family across all 3 apps | `admin/package.json` | Open-source | Y — Typechecked & bundled across A1–A10 |
+| Inter & Noto Fonts | `@fontsource/*@5.3.1` (bundled) | `all` | EN (`Inter`), UR (`Noto Nastaliq Urdu`, `Noto Naskh Arabic`) | `admin/src/main.tsx`, `admin/src/index.css` | Bundled locally (`woff2`/`woff`, 0 runtime network cost) | Y — Font assets emitted in `admin/dist/assets/` |
+| Vitest | `2.1.9` | `admin`, `admin/api` | Unit + Emulator E2E test runner | `admin/tests/api-and-helpers.test.ts`, `admin/tests/emulator-flow.e2e.test.ts` | Open-source | Y — 9/9 unit tests passed + 1/1 Emulator E2E passed |
+| GitHub Actions | `ubuntu-latest`, `subosito/flutter-action@v2` | `.github/workflows` | Cloud release APK compilation | `.github/workflows/build-apk.yml` | 2,000 free CI minutes/month | N — Stage 2/3 |

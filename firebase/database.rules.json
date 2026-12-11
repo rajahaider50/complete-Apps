@@ -1,0 +1,18 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "presence": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "auth != null && (auth.uid === $uid || auth.token.role === 'admin')"
+      }
+    },
+    "liveActivity": {
+      ".read": "auth != null && auth.token.role === 'admin'",
+      "$pushId": {
+        ".write": "auth != null && !data.exists() && newData.hasChildren(['text', 'type', 'at'])"
+      }
+    }
+  }
+}
