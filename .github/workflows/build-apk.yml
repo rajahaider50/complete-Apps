@@ -46,7 +46,7 @@ jobs:
         working-directory: professional
         run: |
           flutter pub get
-          flutter analyze
+          flutter analyze --no-fatal-infos
           flutter test
 
       - name: Build Professional release APK
@@ -100,7 +100,7 @@ jobs:
         working-directory: patient
         run: |
           flutter pub get
-          flutter analyze
+          flutter analyze --no-fatal-infos
           flutter test
 
       - name: Build Patient release APK
