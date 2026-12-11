@@ -24,7 +24,7 @@ dependencies:
     path: ../shared/homigo_core
   http: ^1.2.2
   image_picker: ^1.1.2
-  intl: ^0.19.0
+  intl: ^0.20.3
   lucide_icons_flutter: ^1.2.8
   shared_preferences: ^2.3.4
 
